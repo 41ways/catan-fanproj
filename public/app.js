@@ -3953,6 +3953,7 @@
     $('btnTourPrev').disabled = App.tourStep === 0;
     $('btnTourNext').textContent = App.tourStep === TOUR_LAST ? '시작하기' : '다음';
     $('tour').classList.remove('hidden');
+    $('tour').querySelector('.sheet').scrollTop = 0;   // 장을 넘길 때마다 맨 위(첫 장은 영상 카드)부터
   }
   function tourClose() {
     $('tour').classList.add('hidden');
@@ -4037,7 +4038,8 @@
     startEngine();
   };
   $('btnRules').onclick = function () { tourShow(0); };
-  $('btnHelp').onclick = function () { $('rules').classList.remove('hidden'); };
+  // 규칙 창은 늘 맨 위(설명 영상 카드)부터 보이게 — 지난번에 내려 읽던 자리가 남지 않도록
+  $('btnHelp').onclick = function () { $('rules').classList.remove('hidden'); $('rules').querySelector('.sheet').scrollTop = 0; };
   $('btnCloseRules').onclick = function () { $('rules').classList.add('hidden'); };
   $('btnTourAgain').onclick = function () { $('rules').classList.add('hidden'); tourShow(0); };
   $('btnTourNext').onclick = function () {
